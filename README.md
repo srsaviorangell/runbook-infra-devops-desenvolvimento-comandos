@@ -3,6 +3,7 @@
 Base pessoal de conhecimento técnico em português, organizada para estudo e consulta rápida. Documentação incremental; exemplos genéricos, não validados em produção.
 
 ## Índice
+- [cursos](./cursos/README.md)
 - [infraestrutura](./infraestrutura/README.md)
 - [redes](./redes/README.md)
 - [noc](./noc/README.md)
