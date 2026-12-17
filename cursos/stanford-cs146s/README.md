@@ -29,19 +29,19 @@ cd runbook-infra-devops-desenvolvimento-comandos
 ```
 Se já clonado, entre na pasta e atualize com git pull --ff-only após verificar git status.
 
-## Registrar uma atividade
-Execute a partir da raiz do Runbook (substitua semana e atividade conforme necessário):
+## Registrar uma atividade e publicar automaticamente
+Na raiz do Runbook, execute:
 ```bash
 bash cursos/stanford-cs146s/scripts/registrar-log.sh week1 atividade-01
 ```
-O script inicia uma sessão de terminal gravada no SSD, em /mnt/d/Desenvolvimento/Logs. Use cd para entrar na pasta dos exercícios, estude normalmente e digite exit para encerrar. O script exibe o comando de importação. Revise o log bruto localmente antes de importar. Não grave segredos.
+Entre na pasta dos exercícios durante a sessão. O log bruto fica no SSD, fora do Git. Ao digitar exit, o script abre uma cópia para revisão no editor (nano por padrão). Remova dados sensíveis, salve e feche. Digite SIM para autorizar a publicação. O script exige a branch main limpa, executa git pull --ff-only, organiza o log em cursos/stanford-cs146s/week1/atividade-01/logs/ e executa git add, commit e push. Requer Git autenticado e identidade Git configurada. Se falhar, o original e a cópia revisada permanecem no SSD. Não anonimiza automaticamente.
 
 ## Importar um log existente
-Encerre a gravação antes de importar. Exemplo da sessão inicial:
+Encerre a gravação antes de importar:
 ```bash
 bash cursos/stanford-cs146s/scripts/registrar-log.sh 00-setup configuracao-inicial /mnt/d/Desenvolvimento/Logs/stanford-2026-12-17.log
 ```
-Sem --push, apenas copia o log após confirmação. Para publicar, use git add no arquivo revisado, git commit e git push; ou acrescente --push ao comando de importação (requer autenticação Git e ausência de outros arquivos no stage). Nunca publique logs brutos sem revisão. O script não anonimiza automaticamente. Use um arquivo por atividade, não o log diário inteiro para várias atividades.
+O mesmo fluxo de revisão e publicação será executado. Não publique credenciais, dados internos ou material restrito. Use uma sessão por atividade.
 
 ## Evidências e avaliação
 Em cada atividade, crie README.md com objetivo, comandos, resultados, erros, solução, lições aprendidas e vocabulário inglês. Salve prints anonimizados em evidencias/. Utilize o [modelo](./modelo-atividade.md) e [critérios](./avaliacao.md). Não publique respostas de exercícios caso as regras do curso proíbam.
